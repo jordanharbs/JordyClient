@@ -1,6 +1,6 @@
 
 plugins {
-    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'fabric-loom' version "${loom_version}"
 }
 
 version = project.mod_version
@@ -11,8 +11,8 @@ base {
 }
 
 repositories {
-    maven { url = 'https://maven.fabricmc.net/' }
     mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
 }
 
 dependencies {
