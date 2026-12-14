@@ -23,17 +23,19 @@ public final class JordyClientMod implements ClientModInitializer {
                 Identifier.fromNamespaceAndPath(MOD_ID, "main")
         );
 
-        openMenuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.jordyclient.open_menu",
-                InputConstants.Type.KEYBOARD,
-                InputConstants.KEY_J,
-                category
-        ));
+        openMenuKey = KeyMappingHelper.registerKeyMapping(
+                new KeyMapping(
+                        "key.jordyclient.open_menu",
+                        InputConstants.Type.KEYBOARD,
+                        InputConstants.KEY_J,
+                        category
+                )
+        );
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenuKey.consumeClick()) {
                 if (client.player != null) {
-                    client.setScreen(new JordyScreen());
+                    client.gui.setScreen(new JordyScreen());
                 }
             }
         });
@@ -60,8 +62,9 @@ public final class JordyClientMod implements ClientModInitializer {
         Minecraft client = Minecraft.getInstance();
 
         if (client.gui != null) {
-            client.gui.getChat().addMessage(
-                    Component.literal("[Jordy Client] " + message)
+            client.gui.chatListener().handleSystemMessage(
+                    Component.literal("[Jordy Client] " + message),
+                    false
             );
         }
     }
