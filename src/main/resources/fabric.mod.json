@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "jordyclient",
+  "version": "${version}",
+  "name": "Jordy Client",
+  "description": "A customizable client-side companion for Minecraft 26.3 and DonutSMP.",
+  "authors": ["Jordy Client"],
+  "contact": {
+    "sources": "https://github.com/"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.jordynz.jordyclient.JordyClientMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "fabric-api": ">=0.169.4"
+  }
+}
