@@ -1,3 +1,4 @@
+
 package com.jordynz.jordyclient;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -32,7 +33,7 @@ public final class JordyClientMod implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenuKey.consumeClick()) {
                 if (client.player != null) {
-                    client.gui.setScreen(new JordyScreen());
+                    client.setScreen(new JordyScreen());
                 }
             }
         });
@@ -43,15 +44,25 @@ public final class JordyClientMod implements ClientModInitializer {
 
     public static void runCommand(String command) {
         Minecraft client = Minecraft.getInstance();
-        if (client.player == null || client.getConnection() == null) return;
-        String clean = command.startsWith("/") ? command.substring(1) : command;
+
+        if (client.player == null || client.getConnection() == null) {
+            return;
+        }
+
+        String clean = command.startsWith("/")
+                ? command.substring(1)
+                : command;
+
         client.getConnection().sendCommand(clean);
     }
 
     public static void notifyPlayer(String message) {
         Minecraft client = Minecraft.getInstance();
-        if (client.player != null) {
-            client.player.displayClientMessage(Component.literal("[Jordy Client] " + message), false);
+
+        if (client.gui != null) {
+            client.gui.getChat().addMessage(
+                    Component.literal("[Jordy Client] " + message)
+            );
         }
     }
 }
